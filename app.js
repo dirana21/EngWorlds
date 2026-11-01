@@ -94,6 +94,55 @@ const biology2Words = [
   { english: "Surgically", ukrainian: "Хірургічно", pronunciation: "[се́рджіклі]", type: "Adverb" },
 ];
 
+const diseasesWords = [
+  { english: "Scarlet fever", ukrainian: "Скарлатина", pronunciation: "[ска́рлет фі́вер]", type: "Noun" },
+  { english: "Measles", ukrainian: "Кір", pronunciation: "[мі́злз]", type: "Noun" },
+  { english: "Rubella", ukrainian: "Краснуха", pronunciation: "[рубе́ла]", type: "Noun" },
+  { english: "Mumps (parotitis)", ukrainian: "Свинка", pronunciation: "[мампс (перета́йтіс)]", type: "Noun" },
+  { english: "Whooping cough", ukrainian: "Кашлюк", pronunciation: "[ву́пінґ коф]", type: "Noun" },
+  { english: "Diphtheria", ukrainian: "Дифтерія", pronunciation: "[діфті́ріа]", type: "Noun" },
+  { english: "Cholera", ukrainian: "Холера", pronunciation: "[ко́лера]", type: "Noun" },
+  { english: "Chicken-pox", ukrainian: "Вітряна віспа", pronunciation: "[чі́кін покс]", type: "Noun" },
+  { english: "Plague", ukrainian: "Чума", pronunciation: "[плейґ]", type: "Noun" },
+  { english: "Tetanus", ukrainian: "Правець", pronunciation: "[те́тенес]", type: "Noun" },
+  { english: "Typhus", ukrainian: "Висипний тиф", pronunciation: "[та́йфес]", type: "Noun" },
+  { english: "Typhoid fever", ukrainian: "Черевний тиф", pronunciation: "[та́йфоїд фі́вер]", type: "Noun" },
+  { english: "Dysentery", ukrainian: "Дизентерія", pronunciation: "[ді́сентері]", type: "Noun" },
+  { english: "Grippe (influenza, flu)", ukrainian: "Грип", pronunciation: "[ґріп (інфлуе́нза, флу)]", type: "Noun" },
+  { english: "Tuberculosis", ukrainian: "Туберкульоз", pronunciation: "[тубе́рк'юло́усіс]", type: "Noun" },
+  { english: "Rabies", ukrainian: "Сказ (водобоязнь)", pronunciation: "[ре́йбіз]", type: "Noun" },
+  { english: "Malaria", ukrainian: "Малярія", pronunciation: "[меле́ріа]", type: "Noun" },
+  { english: "Bronchitis", ukrainian: "Бронхіт", pronunciation: "[бронка́йтіс]", type: "Noun" },
+  { english: "Pneumonia", ukrainian: "Пневмонія", pronunciation: "[ньюмо́уніа]", type: "Noun" },
+  { english: "Pleurisy", ukrainian: "Плеврит", pronunciation: "[плу́ерісі]", type: "Noun" },
+  { english: "Lung abscess", ukrainian: "Абсцес легені", pronunciation: "[ланґ е́бсес]", type: "Noun" },
+  { english: "Neuralgia", ukrainian: "Невралгія", pronunciation: "[ньюра́лджа]", type: "Noun" },
+  { english: "Neuritis", ukrainian: "Неврит", pronunciation: "[ньюра́йтіс]", type: "Noun" },
+  { english: "Insult (stroke)", ukrainian: "Інсульт", pronunciation: "[і́нсалт (строук)]", type: "Noun" },
+  { english: "Myocardial infarction", ukrainian: "Інфаркт міокарда", pronunciation: "[маєка́рдіел інфа́ркшн]", type: "Noun" },
+  { english: "Ischemic heart disease", ukrainian: "Ішемічна хвороба серця", pronunciation: "[іскі́мік харт дізі́з]", type: "Noun" },
+  { english: "Angina pectoris", ukrainian: "Стенокардія", pronunciation: "[енджа́йна пе́ктеріс]", type: "Noun" },
+  { english: "Endocarditis", ukrainian: "Ендокардит", pronunciation: "[е́ндоукарда́йтіс]", type: "Noun" },
+  { english: "Cardio-vascular insufficiency", ukrainian: "Серцево-судинна недостатність", pronunciation: "[ка́рдіоу-ва́ск'юлер інсефі́шенсі]", type: "Noun" },
+  { english: "(Gastric, duodenal) ulcer", ukrainian: "Виразка (шлунка, дванадцятипалої кишки)", pronunciation: "[(ґа́стрік, д'юоді́нл) а́лсер]", type: "Noun" },
+  { english: "Gastritis", ukrainian: "Гастрит", pronunciation: "[ґестра́йтіс]", type: "Noun" },
+  { english: "Cholecystitis", ukrainian: "Холецистит", pronunciation: "[коулісіста́йтіс]", type: "Noun" },
+  { english: "Pancreatitis", ukrainian: "Панкреатит", pronunciation: "[пенкріета́йтіс]", type: "Noun" },
+  { english: "Diabetes mellitus", ukrainian: "Діабет", pronunciation: "[дайебі́тіз ме́літес]", type: "Noun" },
+  { english: "Hepatitis", ukrainian: "Гепатит", pronunciation: "[хепета́йтіс]", type: "Noun" },
+  { english: "Peritonitis", ukrainian: "Перитоніт", pronunciation: "[перітона́йтіс]", type: "Noun" },
+  { english: "Renal failure", ukrainian: "Ниркова недостатність", pronunciation: "[рі́нл фе́йл'юр]", type: "Noun" },
+  { english: "Nephritis", ukrainian: "Нефрит", pronunciation: "[нефра́йтіс]", type: "Noun" },
+  { english: "Cystitis", ukrainian: "Цистит", pronunciation: "[сіста́йтіс]", type: "Noun" },
+  { english: "Hernia", ukrainian: "Грижа", pronunciation: "[хе́рніа]", type: "Noun" },
+  { english: "Appendicitis", ukrainian: "Апендицит", pronunciation: "[епендіса́йтіс]", type: "Noun" },
+  { english: "Cancer", ukrainian: "Рак", pronunciation: "[ке́нсер]", type: "Noun" },
+  { english: "Scurvy", ukrainian: "Цинга", pronunciation: "[ске́рві]", type: "Noun" },
+  { english: "Gout", ukrainian: "Подагра", pronunciation: "[ґаут]", type: "Noun" },
+  { english: "Quinsy (tonsillitis)", ukrainian: "Ангіна", pronunciation: "[кві́нзі (тонсіла́йтіс)]", type: "Noun" },
+  { english: "A cold", ukrainian: "Застуда", pronunciation: "[е коулд]", type: "Noun" },
+];
+
 const biology1Prompts = {
   Apoptosis: "Programmed cell death is called _____.", Carrier: "A person who carries a genetic trait without symptoms is a _____.", Chain: "DNA consists of a long _____ of nucleotides.", Dysmenorrhea: "Painful menstruation is known as _____.", Incompatibility: "Blood group _____ can cause complications during pregnancy.", Infertility: "The inability to conceive may be diagnosed as _____.", Maturation: "The final stage of cell _____ prepares it for its function.", Offspring: "Genes are passed from parents to their _____.", Ovum: "A mature female reproductive cell is called an _____.", Pattern: "The inheritance _____ was visible across three generations.", Scrape: "The doctor collected a skin _____ for examination.", Sequence: "A gene is defined by its DNA _____.",
   "To define": "Scientists _____ apoptosis as programmed cell death.", "To determine": "Genetic testing can _____ the cause of the disorder.", "To deliver": "The bloodstream can _____ oxygen to every tissue.", "To introduce": "The researcher will _____ the new method to the team.", "To label": "Technicians _____ each sample before analysis.", "To observe": "Doctors _____ the cells under a microscope.", "To occur": "Mutations may _____ during DNA replication.", "To release": "Cells _____ energy during metabolism.", "To resist": "Some bacteria can _____ antibiotics.", "To restore": "Treatment may _____ normal hormone levels.", "To result in": "Vitamin deficiency can _____ developmental problems.", "To spread": "Infections can _____ rapidly through a population.",
@@ -107,9 +156,14 @@ const biology2Prompts = {
   Closely: "The cells were _____ packed together.", Diffusely: "The stain was distributed _____ through the cytoplasm.", Eccentrically: "The nucleus was positioned _____.", Extremely: "The tissue was _____ fragile.", Insufficiently: "The sample was _____ fixed for diagnosis.", Richly: "The tissue was _____ supplied with blood vessels.", Surgically: "The lesion was removed _____.",
 };
 
+const diseasesPrompts = {
+  "Scarlet fever": "A red rash and a sore throat may indicate _____.", Measles: "The child developed a widespread rash caused by _____.", Rubella: "Vaccination helps prevent _____ during pregnancy.", "Mumps (parotitis)": "Swollen salivary glands are a common sign of _____.", "Whooping cough": "Severe coughing fits are typical of _____.", Diphtheria: "A thick gray membrane in the throat may suggest _____.", Cholera: "Contaminated water can cause an outbreak of _____.", "Chicken-pox": "An itchy blister-like rash is typical of _____.", Plague: "Historically, fleas helped spread _____.", Tetanus: "A deep contaminated wound can lead to _____.", Typhus: "Body lice can transmit epidemic _____.", "Typhoid fever": "Salmonella Typhi causes _____.", Dysentery: "Bloody diarrhea can be a symptom of _____.", "Grippe (influenza, flu)": "Fever, muscle aches, and fatigue are common with _____.", Tuberculosis: "A persistent cough may require testing for _____.", Rabies: "A bite from an infected animal can transmit _____.", Malaria: "Mosquitoes transmit the parasites that cause _____.", Bronchitis: "Inflammation of the bronchial tubes is called _____.", Pneumonia: "The chest X-ray showed an infection consistent with _____.", Pleurisy: "Sharp pain while breathing can occur with _____.", "Lung abscess": "Imaging revealed a pus-filled cavity called a _____.", Neuralgia: "Sudden pain along a nerve is known as _____.", Neuritis: "Inflammation of a peripheral nerve is called _____.", "Insult (stroke)": "Sudden facial weakness can be a warning sign of an _____.", "Myocardial infarction": "A blocked coronary artery may cause a _____.", "Ischemic heart disease": "Reduced blood flow to the heart causes _____.", "Angina pectoris": "Chest pain during exertion is often called _____.", Endocarditis: "Infection of the inner lining of the heart is _____.", "Cardio-vascular insufficiency": "Severe circulatory problems may result from _____.", "(Gastric, duodenal) ulcer": "Burning stomach pain may be caused by a _____.", Gastritis: "Inflammation of the stomach lining is called _____.", Cholecystitis: "Gallbladder inflammation is known as _____.", Pancreatitis: "Severe upper abdominal pain may indicate _____.", "Diabetes mellitus": "Persistently high blood glucose is characteristic of _____.", Hepatitis: "Inflammation of the liver is called _____.", Peritonitis: "A ruptured appendix can lead to _____.", "Renal failure": "Dialysis may be necessary in severe _____.", Nephritis: "Inflammation of the kidneys is called _____.", Cystitis: "Painful urination is common with _____.", Hernia: "A loop of intestine may protrude through the abdominal wall in a _____.", Appendicitis: "Pain moving to the lower right abdomen may suggest _____.", Cancer: "Uncontrolled growth of abnormal cells is called _____.", Scurvy: "A severe vitamin C deficiency causes _____.", Gout: "Uric acid crystals in a joint can cause _____.", "Quinsy (tonsillitis)": "Severe inflammation around a tonsil may develop into _____.", "A cold": "Sneezing and a runny nose are common symptoms of _____.",
+};
+
 const catalogs = {
   biology1: { defaultName: "Біологія 1", words: biology1Words, prompts: biology1Prompts, version: "biology-1-v1" },
   biology2: { defaultName: "Біологія 2", words: biology2Words, prompts: biology2Prompts, version: "biology-2-v1" },
+  diseases: { defaultName: "Захворювання", words: diseasesWords, prompts: diseasesPrompts, version: "diseases-v1" },
 };
 
 const elements = {

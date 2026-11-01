@@ -8,7 +8,7 @@
   --green-dark: #155244;
   --green-soft: #dcebe2;
   --line: rgba(24, 51, 46, 0.12);
-  --shadow: 0 24px 70px rgba(29, 63, 53, 0.14);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
 }
 
 * { box-sizing: border-box; }
@@ -21,9 +21,9 @@ body {
   overflow-x: hidden;
   color: var(--ink);
   background:
-    radial-gradient(circle at 14% 8%, rgba(231, 194, 126, 0.17), transparent 30rem),
-    radial-gradient(circle at 92% 92%, rgba(69, 145, 118, 0.14), transparent 30rem),
-    var(--paper);
+    radial-gradient(circle at 12% 6%, rgba(69, 145, 118, 0.22), transparent 32rem),
+    radial-gradient(circle at 92% 88%, rgba(176, 132, 69, 0.14), transparent 34rem),
+    linear-gradient(145deg, #152624 0%, #0d1717 58%, #11191b 100%);
   font-family: "DM Sans", system-ui, sans-serif;
 }
 
@@ -34,7 +34,7 @@ button { font: inherit; }
   z-index: -1;
   width: 24rem;
   height: 24rem;
-  border: 1px solid rgba(31, 111, 92, 0.08);
+  border: 1px solid rgba(191, 221, 208, 0.08);
   border-radius: 50%;
 }
 
@@ -64,9 +64,9 @@ button { font: inherit; }
   gap: 4px;
   margin-bottom: 42px;
   padding: 4px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, .08);
   border-radius: 14px;
-  background: rgba(255, 253, 248, .62);
+  background: rgba(255, 255, 255, .055);
 }
 
 .mode-button {
@@ -74,7 +74,7 @@ button { font: inherit; }
   padding: 9px 18px;
   border: 0;
   border-radius: 10px;
-  color: var(--muted);
+  color: #9fb0aa;
   background: transparent;
   font-size: 14px;
   font-weight: 700;
@@ -91,7 +91,7 @@ button { font: inherit; }
   display: inline-flex;
   gap: 10px;
   align-items: center;
-  color: var(--ink);
+  color: #f6f2e9;
   font: 800 20px/1 "Manrope", sans-serif;
   letter-spacing: -0.04em;
   text-decoration: none;
@@ -132,7 +132,7 @@ button { font: inherit; }
 
 .eyebrow {
   margin: 0 0 3px;
-  color: var(--green);
+  color: #75bca5;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -151,7 +151,7 @@ h1 {
   gap: 9px;
   padding: 0;
   border: 0;
-  color: var(--ink);
+  color: #f6f2e9;
   background: transparent;
   cursor: pointer;
 }
@@ -159,7 +159,7 @@ h1 {
 .deck-name-button svg {
   width: 18px;
   fill: none;
-  stroke: var(--green);
+  stroke: #75bca5;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.8;
@@ -170,10 +170,10 @@ h1 {
 .deck-name-button:hover svg { opacity: 1; transform: translateY(-1px); }
 .deck-name-button:focus-visible { outline: 2px solid rgba(31, 111, 92, .35); outline-offset: 5px; border-radius: 4px; }
 
-.deck-size { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.deck-size { margin: 6px 0 0; color: #9fb0aa; font-size: 13px; }
 
-.counter { color: var(--ink); font: 700 15px/1 "Manrope", sans-serif; }
-.counter-muted { color: #a3ada8; font-weight: 500; }
+.counter { color: #f6f2e9; font: 700 15px/1 "Manrope", sans-serif; }
+.counter-muted { color: #80938d; font-weight: 500; }
 
 .study-aside { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
 .catalog-select {
@@ -195,7 +195,7 @@ h1 {
   margin-bottom: 28px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(31, 111, 92, 0.11);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .progress-fill {
@@ -223,7 +223,7 @@ h1 {
   transition: transform 540ms cubic-bezier(.2,.8,.2,1), box-shadow 200ms ease;
 }
 
-.flashcard:hover { box-shadow: 0 30px 80px rgba(29, 63, 53, 0.18); }
+.flashcard:hover { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.36); }
 .flashcard.is-flipped { transform: rotateY(180deg); }
 .flashcard:focus-visible { outline: 3px solid rgba(31, 111, 92, 0.35); outline-offset: 5px; }
 
@@ -338,8 +338,8 @@ h1 {
 .primary-button:hover { background: #244a42; }
 .primary-button svg { width: 18px; }
 
-.keyboard-hint { margin: 20px 0 0; color: #99a39f; font-size: 12px; text-align: center; }
-kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 5px; background: rgba(255,255,255,.6); font: inherit; }
+.keyboard-hint { margin: 20px 0 0; color: #879a94; font-size: 12px; text-align: center; }
+kbd { padding: 2px 6px; border: 1px solid rgba(255,255,255,.12); border-radius: 5px; background: rgba(255,255,255,.08); color: #c7d2ce; font: inherit; }
 
 .toast {
   position: fixed;
