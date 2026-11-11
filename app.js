@@ -143,6 +143,48 @@ const diseasesWords = [
   { english: "A cold", ukrainian: "Застуда", pronunciation: "[е коулд]", type: "Noun" },
 ];
 
+const physiologyWords = [
+  { english: "Accommodation", ukrainian: "Акомодація, пристосування", pronunciation: "[екомеде́йшн]", type: "Noun" },
+  { english: "Consequence", ukrainian: "Наслідок", pronunciation: "[ко́нсіквенс]", type: "Noun" },
+  { english: "Contraction", ukrainian: "Скорочення", pronunciation: "[контре́кшн]", type: "Noun" },
+  { english: "Disruption", ukrainian: "Порушення, розрив", pronunciation: "[дісра́пшн]", type: "Noun" },
+  { english: "Disturbance", ukrainian: "Розлад, порушення", pronunciation: "[дісте́рбенс]", type: "Noun" },
+  { english: "Effort", ukrainian: "Зусилля", pronunciation: "[е́ферт]", type: "Noun" },
+  { english: "Graft", ukrainian: "Трансплантат", pronunciation: "[ґрафт]", type: "Noun" },
+  { english: "Gyrus", ukrainian: "Звивина", pronunciation: "[джа́йрес]", type: "Noun" },
+  { english: "Overstretching", ukrainian: "Надмірне розтягнення", pronunciation: "[о́уверстре́чінґ]", type: "Noun" },
+  { english: "Putrefaction", ukrainian: "Гниття", pronunciation: "[п'ютріфе́кшн]", type: "Noun" },
+  { english: "Sequence", ukrainian: "Послідовність", pronunciation: "[сі́квенс]", type: "Noun" },
+  { english: "Shift", ukrainian: "Зміщення, зсув", pronunciation: "[шіфт]", type: "Noun" },
+  { english: "Tinnitus", ukrainian: "Шум у вухах", pronunciation: "[тіна́йтес]", type: "Noun" },
+  { english: "To accompany", ukrainian: "Супроводжувати", pronunciation: "[ту ека́мпені]", type: "Verb" },
+  { english: "To dilate", ukrainian: "Розширювати", pronunciation: "[ту дайле́йт]", type: "Verb" },
+  { english: "To evaluate", ukrainian: "Оцінювати", pronunciation: "[ту іве́льюейт]", type: "Verb" },
+  { english: "To extend", ukrainian: "Подовжувати, розгинати", pronunciation: "[ту іксте́нд]", type: "Verb" },
+  { english: "To indicate", ukrainian: "Вказувати", pronunciation: "[ту і́ндікейт]", type: "Verb" },
+  { english: "To memorize", ukrainian: "Запам'ятовувати", pronunciation: "[ту ме́мерайз]", type: "Verb" },
+  { english: "To process", ukrainian: "Обробляти", pronunciation: "[ту про́усес]", type: "Verb" },
+  { english: "To reveal", ukrainian: "Виявляти, розкривати", pronunciation: "[ту ріві́л]", type: "Verb" },
+  { english: "To submerge", ukrainian: "Занурювати", pronunciation: "[ту сабме́рдж]", type: "Verb" },
+  { english: "Deteriorating", ukrainian: "Такий, що погіршується", pronunciation: "[діті́ріере́йтінґ]", type: "Adjective" },
+  { english: "Executive", ukrainian: "Виконавчий", pronunciation: "[іґзе́к'ютів]", type: "Adjective" },
+  { english: "Focal", ukrainian: "Вогнищевий", pronunciation: "[фо́укл]", type: "Adjective" },
+  { english: "Intermittent", ukrainian: "Переривчастий", pronunciation: "[інтермі́тент]", type: "Adjective" },
+  { english: "Previous", ukrainian: "Попередній", pronunciation: "[прі́віес]", type: "Adjective" },
+  { english: "Profuse", ukrainian: "Рясний", pronunciation: "[проф'ю́с]", type: "Adjective" },
+  { english: "Recurrent", ukrainian: "Рецидивний, повторний", pronunciation: "[реке́рент]", type: "Adjective" },
+  { english: "Residual", ukrainian: "Залишковий", pronunciation: "[різі́джуел]", type: "Adjective" },
+  { english: "Functionally", ukrainian: "Функціонально", pronunciation: "[фа́нкшенелі]", type: "Adverb" },
+  { english: "Immediately", ukrainian: "Негайно", pronunciation: "[імі́діетлі]", type: "Adverb" },
+  { english: "Mitotically", ukrainian: "Мітотично", pronunciation: "[майто́тіклі]", type: "Adverb" },
+  { english: "Likely", ukrainian: "Ймовірно", pronunciation: "[ла́йклі]", type: "Adverb" },
+  { english: "Primarily", ukrainian: "Насамперед, переважно", pronunciation: "[прайме́релі]", type: "Adverb" },
+  { english: "Provisionally", ukrainian: "Попередньо, тимчасово", pronunciation: "[прові́женелі]", type: "Adverb" },
+  { english: "Subcutaneously", ukrainian: "Підшкірно", pronunciation: "[сабк'юте́йніеслі]", type: "Adverb" },
+  { english: "Sharply", ukrainian: "Різко", pronunciation: "[ша́рплі]", type: "Adverb" },
+  { english: "Transversely", ukrainian: "Поперечно", pronunciation: "[тренсве́рслі]", type: "Adverb" },
+];
+
 const biology1Prompts = {
   Apoptosis: "Programmed cell death is called _____.", Carrier: "A person who carries a genetic trait without symptoms is a _____.", Chain: "DNA consists of a long _____ of nucleotides.", Dysmenorrhea: "Painful menstruation is known as _____.", Incompatibility: "Blood group _____ can cause complications during pregnancy.", Infertility: "The inability to conceive may be diagnosed as _____.", Maturation: "The final stage of cell _____ prepares it for its function.", Offspring: "Genes are passed from parents to their _____.", Ovum: "A mature female reproductive cell is called an _____.", Pattern: "The inheritance _____ was visible across three generations.", Scrape: "The doctor collected a skin _____ for examination.", Sequence: "A gene is defined by its DNA _____.",
   "To define": "Scientists _____ apoptosis as programmed cell death.", "To determine": "Genetic testing can _____ the cause of the disorder.", "To deliver": "The bloodstream can _____ oxygen to every tissue.", "To introduce": "The researcher will _____ the new method to the team.", "To label": "Technicians _____ each sample before analysis.", "To observe": "Doctors _____ the cells under a microscope.", "To occur": "Mutations may _____ during DNA replication.", "To release": "Cells _____ energy during metabolism.", "To resist": "Some bacteria can _____ antibiotics.", "To restore": "Treatment may _____ normal hormone levels.", "To result in": "Vitamin deficiency can _____ developmental problems.", "To spread": "Infections can _____ rapidly through a population.",
@@ -160,10 +202,18 @@ const diseasesPrompts = {
   "Scarlet fever": "A red rash and a sore throat may indicate _____.", Measles: "The child developed a widespread rash caused by _____.", Rubella: "Vaccination helps prevent _____ during pregnancy.", "Mumps (parotitis)": "Swollen salivary glands are a common sign of _____.", "Whooping cough": "Severe coughing fits are typical of _____.", Diphtheria: "A thick gray membrane in the throat may suggest _____.", Cholera: "Contaminated water can cause an outbreak of _____.", "Chicken-pox": "An itchy blister-like rash is typical of _____.", Plague: "Historically, fleas helped spread _____.", Tetanus: "A deep contaminated wound can lead to _____.", Typhus: "Body lice can transmit epidemic _____.", "Typhoid fever": "Salmonella Typhi causes _____.", Dysentery: "Bloody diarrhea can be a symptom of _____.", "Grippe (influenza, flu)": "Fever, muscle aches, and fatigue are common with _____.", Tuberculosis: "A persistent cough may require testing for _____.", Rabies: "A bite from an infected animal can transmit _____.", Malaria: "Mosquitoes transmit the parasites that cause _____.", Bronchitis: "Inflammation of the bronchial tubes is called _____.", Pneumonia: "The chest X-ray showed an infection consistent with _____.", Pleurisy: "Sharp pain while breathing can occur with _____.", "Lung abscess": "Imaging revealed a pus-filled cavity called a _____.", Neuralgia: "Sudden pain along a nerve is known as _____.", Neuritis: "Inflammation of a peripheral nerve is called _____.", "Insult (stroke)": "Sudden facial weakness can be a warning sign of an _____.", "Myocardial infarction": "A blocked coronary artery may cause a _____.", "Ischemic heart disease": "Reduced blood flow to the heart causes _____.", "Angina pectoris": "Chest pain during exertion is often called _____.", Endocarditis: "Infection of the inner lining of the heart is _____.", "Cardio-vascular insufficiency": "Severe circulatory problems may result from _____.", "(Gastric, duodenal) ulcer": "Burning stomach pain may be caused by a _____.", Gastritis: "Inflammation of the stomach lining is called _____.", Cholecystitis: "Gallbladder inflammation is known as _____.", Pancreatitis: "Severe upper abdominal pain may indicate _____.", "Diabetes mellitus": "Persistently high blood glucose is characteristic of _____.", Hepatitis: "Inflammation of the liver is called _____.", Peritonitis: "A ruptured appendix can lead to _____.", "Renal failure": "Dialysis may be necessary in severe _____.", Nephritis: "Inflammation of the kidneys is called _____.", Cystitis: "Painful urination is common with _____.", Hernia: "A loop of intestine may protrude through the abdominal wall in a _____.", Appendicitis: "Pain moving to the lower right abdomen may suggest _____.", Cancer: "Uncontrolled growth of abnormal cells is called _____.", Scurvy: "A severe vitamin C deficiency causes _____.", Gout: "Uric acid crystals in a joint can cause _____.", "Quinsy (tonsillitis)": "Severe inflammation around a tonsil may develop into _____.", "A cold": "Sneezing and a runny nose are common symptoms of _____.",
 };
 
+const physiologyPrompts = {
+  Accommodation: "The eye changes lens shape during _____.", Consequence: "Muscle weakness may be a _____ of nerve damage.", Contraction: "A muscle produces movement through _____.", Disruption: "The injury caused a _____ of normal blood flow.", Disturbance: "An electrolyte _____ can affect the heartbeat.", Effort: "Breathing required extra _____ after exercise.", Graft: "The surgeon placed a skin _____ over the wound.", Gyrus: "The motor cortex lies within a cerebral _____.", Overstretching: "Ligament _____ can lead to a sprain.", Putrefaction: "Bacterial decomposition of tissue is called _____.", Sequence: "The reflex follows a fixed _____ of events.", Shift: "A sudden fluid _____ changed the blood pressure.", Tinnitus: "Persistent ringing in the ears is known as _____.",
+  "To accompany": "Nausea may _____ severe pain.", "To dilate": "The pupils _____ in dim light.", "To evaluate": "The physician will _____ the patient's reflexes.", "To extend": "The triceps helps _____ the forearm.", "To indicate": "These symptoms may _____ nerve compression.", "To memorize": "Students _____ the stages of the cardiac cycle.", "To process": "The brain must _____ sensory information.", "To reveal": "The scan can _____ a focal lesion.", "To submerge": "The technician will _____ the sample in solution.",
+  Deteriorating: "The patient needed urgent care because of a _____ condition.", Executive: "The frontal lobes support _____ functions such as planning.", Focal: "The examination revealed a _____ neurological deficit.", Intermittent: "The patient reported _____ episodes of pain.", Previous: "The _____ test showed a normal result.", Profuse: "The heat caused _____ sweating.", Recurrent: "The patient experiences _____ headaches.", Residual: "A small _____ volume remains after maximal exhalation.",
+  Functionally: "The damaged tissue remained _____ inactive.", Immediately: "The reflex occurs _____ after stimulation.", Mitotically: "Stem cells divide _____ to produce new cells.", Likely: "Dehydration is _____ to reduce blood volume.", Primarily: "The kidneys are _____ responsible for filtering blood.", Provisionally: "The diagnosis was made _____ until more tests were available.", Subcutaneously: "Insulin is commonly injected _____.", Sharply: "The heart rate rose _____ during the stress test.", Transversely: "The muscle fibers were cut _____.",
+};
+
 const catalogs = {
   biology1: { defaultName: "Біологія 1", words: biology1Words, prompts: biology1Prompts, version: "biology-1-v1" },
   biology2: { defaultName: "Біологія 2", words: biology2Words, prompts: biology2Prompts, version: "biology-2-v1" },
   diseases: { defaultName: "Захворювання", words: diseasesWords, prompts: diseasesPrompts, version: "diseases-v1" },
+  physiology: { defaultName: "Фізіологія", words: physiologyWords, prompts: physiologyPrompts, version: "physiology-v1" },
 };
 
 const elements = {
