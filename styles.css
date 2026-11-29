@@ -468,3 +468,44 @@ kbd { padding: 2px 6px; border: 1px solid rgba(255,255,255,.12); border-radius: 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+
+.clinical-mode .flashcard {
+  display: grid;
+  height: auto;
+  min-height: 0;
+}
+
+.clinical-mode .card-face {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 275px;
+  align-items: stretch;
+  gap: 16px;
+  padding: clamp(20px, 5vw, 36px);
+  text-align: start;
+}
+
+.clinical-mode .card-label,
+.clinical-mode .tap-hint {
+  position: static;
+  width: auto;
+}
+
+.clinical-mode .card-front::before,
+.clinical-mode .card-front::after,
+.clinical-mode .card-back .divider,
+.clinical-mode .english-small { display: none; }
+
+.clinical-mode .word,
+.clinical-mode .translation,
+.clinical-mode .quiz-sentence {
+  font: 600 clamp(16px, 3vw, 22px)/1.55 "DM Sans", system-ui, sans-serif;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.clinical-mode .pronunciation { margin: 0; font-size: 15px; }
+.clinical-mode .study-header { gap: 12px; }
+.clinical-mode .deck-name-button { text-align: start; }
+.clinical-mode .deck-name-button svg { flex: 0 0 18px; }

@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=7" />
+    <link rel="stylesheet" href="styles.css?v=8" />
     <link rel="manifest" href="manifest.webmanifest" />
   </head>
   <body>
@@ -51,7 +51,7 @@
             <h1 id="deckTitle">Біологія 1</h1>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l3.5-.7L19 7.8a2.1 2.1 0 0 0-3-3L4.7 16.2 4 20Z"/></svg>
           </button>
-          <p class="deck-size"><span id="deckSize">40</span> слів</p>
+          <p class="deck-size"><span id="deckSize">40</span> <span id="deckUnit">слів</span></p>
         </div>
         <div class="study-aside">
           <label class="sr-only" for="catalogSelect">Оберіть каталог</label>
@@ -60,6 +60,7 @@
             <option value="biology2">Біологія 2</option>
             <option value="diseases">Захворювання</option>
             <option value="physiology">Фізіологія</option>
+            <option value="clinical">Клінічні задачі</option>
           </select>
           <div class="counter" aria-live="polite"><span id="currentNumber">1</span><span class="counter-muted"> / </span><span id="totalNumber">40</span></div>
         </div>
@@ -110,7 +111,7 @@
             <span class="score-pill">Правильно: <span id="quizScore">0</span></span>
           </div>
           <p class="quiz-prompt">Оберіть правильне слово</p>
-          <p class="quiz-sentence" id="quizSentence">Programmed cell death is called _____.</p>
+          <p class="quiz-sentence" id="quizSentence" lang="en">Programmed cell death is called _____.</p>
           <p class="quiz-translation">Підказка: <strong id="quizTranslation">апоптоз</strong></p>
 
           <div class="quiz-choices" id="quizChoices" role="group" aria-label="Варіанти відповіді"></div>
@@ -135,6 +136,7 @@
     </dialog>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js?v=7"></script>
+    <script src="clinical-cases.js?v=1"></script>
+    <script src="app.js?v=8"></script>
   </body>
 </html>

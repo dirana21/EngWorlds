@@ -214,6 +214,15 @@ const catalogs = {
   biology2: { defaultName: "Біологія 2", words: biology2Words, prompts: biology2Prompts, version: "biology-2-v1" },
   diseases: { defaultName: "Захворювання", words: diseasesWords, prompts: diseasesPrompts, version: "diseases-v1" },
   physiology: { defaultName: "Фізіологія", words: physiologyWords, prompts: physiologyPrompts, version: "physiology-v1" },
+  clinical: {
+    defaultName: "Клінічні задачі",
+    words: clinicalCases,
+    prompts: Object.fromEntries(clinicalCases.map(({ english, passage }) => {
+      const description = passage.slice(0, passage.lastIndexOf(". ") + 1);
+      return [english, description.replace(new RegExp(`\\b${english}\\b`, "i"), "_____")];
+    })),
+    version: "clinical-v1",
+  },
 };
 
 const elements = {
@@ -249,6 +258,10 @@ function refreshCatalogOptions() {
 function activateCatalog(id) {
   currentCatalogId = id;
   activeCatalog = catalogs[id];
+  const isClinical = id === "clinical";
+  document.querySelector(".app-shell").classList.toggle("clinical-mode", isClinical);
+  document.querySelector("#deckUnit").textContent = isClinical ? "задачі" : "слів";
+  elements.next.querySelector("span").textContent = isClinical ? "Наступна задача" : "Наступне слово";
   words = [...activeCatalog.words];
   quizPrompts = activeCatalog.prompts;
   deckName = catalogName(id);
@@ -279,13 +292,14 @@ function renderCard() {
   const word = words[currentIndex];
   updateHeader();
   elements.card.classList.remove("is-flipped");
-  elements.card.setAttribute("aria-label", `Англійське слово: ${word.english}`);
-  elements.english.textContent = word.english;
+  elements.card.setAttribute("aria-label", word.passage || `Англійське слово: ${word.english}`);
+  elements.card.lang = word.passage ? "en" : "uk";
+  elements.english.textContent = word.passage || word.english;
   elements.english.classList.toggle("long-word", word.english.length > 12);
   elements.englishBack.textContent = word.english;
-  elements.ukrainian.textContent = word.ukrainian;
-  elements.pronunciation.textContent = word.pronunciation;
-  elements.partOfSpeech.textContent = word.type;
+  elements.ukrainian.textContent = word.translation || word.ukrainian;
+  elements.pronunciation.textContent = word.passage ? `${word.english} — ${word.ukrainian}` : word.pronunciation;
+  elements.partOfSpeech.textContent = word.caseNumber ? `Задача ${word.caseNumber}` : word.type;
 }
 
 function renderQuiz() {
@@ -356,9 +370,15 @@ function setMode(mode) {
 }
 
 function flipCard() {
+  const word = words[currentIndex];
   elements.card.classList.toggle("is-flipped");
   const isFlipped = elements.card.classList.contains("is-flipped");
-  elements.card.setAttribute("aria-label", isFlipped ? `Переклад: ${words[currentIndex].ukrainian}. Вимова: ${words[currentIndex].pronunciation}` : `Англійське слово: ${words[currentIndex].english}`);
+  if (word.passage) {
+    elements.card.lang = isFlipped ? "uk" : "en";
+    elements.card.setAttribute("aria-label", isFlipped ? word.translation : word.passage);
+    return;
+  }
+  elements.card.setAttribute("aria-label", isFlipped ? `Переклад: ${word.ukrainian}. Вимова: ${word.pronunciation}` : `Англійське слово: ${word.english}`);
 }
 
 function nextCard() {
@@ -401,7 +421,8 @@ function chooseQuizAnswer(button, selectedWord) {
 function speakWord() {
   if (!("speechSynthesis" in window)) { showToast("Озвучування не підтримується цим браузером"); return; }
   window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(words[currentIndex].english.replace(/^To\s+/i, ""));
+  const word = words[currentIndex];
+  const utterance = new SpeechSynthesisUtterance(word.passage || expectedAnswer(word));
   utterance.lang = "en-US";
   utterance.rate = 0.82;
   window.speechSynthesis.speak(utterance);
@@ -412,7 +433,7 @@ function shuffleWords() {
   currentIndex = 0;
   quizScore = 0;
   renderActiveMode();
-  showToast("Слова перемішано");
+  showToast(currentCatalogId === "clinical" ? "Задачі перемішано" : "Слова перемішано");
 }
 
 function resetDeck() {
